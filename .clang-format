@@ -1,0 +1,57 @@
+# =====================================================================
+# 코드 서식 규칙 - Allman 중괄호 스타일 (Visual Studio 기본과 동일)
+#
+# 적용:
+#   VS에서 Ctrl+K, Ctrl+D (문서 전체 서식) / Ctrl+K, Ctrl+F (선택 영역)
+#   CLI:  clang-format -i src/*.cpp src/*.hpp
+# =====================================================================
+Language: Cpp
+BasedOnStyle: Google
+Standard: c++20
+
+# --- 핵심: 여는 중괄호는 항상 다음 줄로 ---
+# 함수, class, struct, enum, namespace, if/else, for, while, switch, try 모두
+BreakBeforeBraces: Allman
+
+# --- 들여쓰기 ---
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4 # public: / private: 는 class와 같은 열
+NamespaceIndentation: None # namespace 안을 들여쓰지 않는다
+IndentCaseLabels: false
+
+# --- 줄 길이 ---
+ColumnLimit: 100
+
+# --- 포인터/참조는 타입 쪽에 붙인다 (int* p, const T& r) ---
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# --- 한 줄로 합치지 않기 (중괄호를 내린 의미가 사라지므로) ---
+AllowShortFunctionsOnASingleLine: Empty # 빈 본문 {} 만 허용
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AllowShortLambdasOnASingleLine: All # 람다는 짧으면 한 줄 허용
+
+# --- 주석과 문자열은 건드리지 않는다 (설명 주석의 줄바꿈을 보존) ---
+ReflowComments: false
+BreakStringLiterals: false
+
+# --- include 순서는 사람이 정한 대로 유지 ---
+SortIncludes: false
+IncludeBlocks: Preserve
+
+# --- 목록은 한 줄에 하나씩 (여러 개를 한 줄에 묶지 않는다) ---
+BinPackArguments: false
+BinPackParameters: false
+Cpp11BracedListStyle: true
+
+# --- 기타 ---
+FixNamespaceComments: true # }  // namespace 주석 자동 유지
+SeparateDefinitionBlocks: Leave
+EmptyLineBeforeAccessModifier: LogicalBlock

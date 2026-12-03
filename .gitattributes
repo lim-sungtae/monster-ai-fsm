@@ -1,0 +1,4 @@
+# 어느 OS 에서 받아도 텍스트 파일은 LF 로 둔다(clang-format 검사·diff 가 같게 나온다).
+* text=auto eol=lf
+
+*.png binary
